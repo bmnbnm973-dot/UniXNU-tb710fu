@@ -31,7 +31,7 @@ def main():
     regions = []
     for name, base, size, hob, resource, attributes, kind, arm in re.findall(pattern, text):
         regions.append({'name': name, 'base': int(base, 16), 'size': int(size, 16), 'hob': hob, 'resource': resource, 'attributes': attributes, 'kind': kind, 'arm': arm})
-    require(len(regions) == 46, f'Expected 46 reviewed regions; found {len(regions)}')
+    require(len(regions) == 47, f'Expected 47 experimental 12 GiB regions; found {len(regions)}')
     require(len({r['name'] for r in regions}) == len(regions), 'Duplicate memory region name')
     for region in regions:
         require(region['size'] > 0 and region['base'] + region['size'] <= 1 << 64, 'Invalid range: ' + region['name'])
@@ -44,7 +44,10 @@ def main():
         'UEFI_FD': (0xA7100000, 0x300000),
         'Display_Demura': (0xA3600000, 0x2B00000),
         'Display_Reserved': (0xD5100000, 0x2B00000),
-        'RAM_High': (0x8C0000000, 0x140000000),
+        'RAM_Mid0': (0x880000000, 0x2F900000),
+        'RAM_Mid1': (0x8B0000000, 0x07F00000),
+        'RAM_High0': (0x8C0000000, 0xBFE00000),
+        'RAM_High': (0x980000000, 0x160000000),
     }
     for name, pair in expected.items():
         require((by_name[name]['base'], by_name[name]['size']) == pair, 'Critical region changed: ' + name)
